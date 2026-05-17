@@ -1,0 +1,157 @@
+@model AccountLoginModel
+
+<section class="register-section py-5">
+    <div class="container my-md-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card glass-card border-0 shadow-lg overflow-hidden">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <div class="icon-box mb-3 mx-auto">
+                                <i class="bi bi-shield-lock-fill text-warning fs-1"></i>
+                            </div>
+                            <h2 class="fw-bold text-white mb-1">GİRİŞ YAPIN</h2>
+                        </div>
+
+                        <form method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label asp-for="Email" class="form-label small fw-bold text-white-50">E-POSTA
+                                        ADRESİ</label>
+                                        <div class="input-group">
+                                            <span
+                                                class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                <i class="bi bi-envelope"></i>
+                                            </span>
+                                            <input asp-for="Email"
+                                                   class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                   placeholder="ornek@mail.com">
+                                            </div>
+                                            <span asp-validation-for="Email" class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label asp-for="Password"
+                                                   class="form-label small fw-bold text-white-50">ŞİFRE</label>
+                                            <div class="input-group">
+                                                <span
+                                                    class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                    <i class="bi bi-lock"></i>
+                                                </span>
+                                                <input asp-for="Password" type="password"
+                                                       class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                       placeholder="••••••••">
+                                                </div>
+                                                <span asp-validation-for="Password" class="text-danger small"></span>
+                                            </div>
+
+                                            <div class="col-12 d-flex justify-content-between align-items-center px-1">
+                                                <div class="form-check custom-check">
+                                                    <input asp-for="BeniHatirla" type="checkbox"
+                                                           class="form-check-input bg-transparent border-secondary shadow-none">
+                                                        <label asp-for="BeniHatirla" class="form-check-label small text-white-50">Beni
+                                                            Hatırla</label>
+                                                        </div>
+                                                        <a href="#" class="small text-warning text-decoration-none hover-link">Şifremi
+                                                            Unuttum?</a>
+                                                        </div>
+
+                                                        <div class="col-12 mt-4">
+                                                            <button type="submit"
+                                                                    class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-sm hover-up">
+                                                                Giriş Yap
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+
+                                                <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                                                    <span class="text-white-50 small">Hesabınız yok mu?</span>
+                                                    <a asp-action="Create"
+                                                       class="text-warning text-decoration-none small fw-bold ms-1 hover-link">Kayıt Ol</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <style>
+                            /* --- Arka Plan ve Tema --- */
+                            .register-section {
+                                min-height: 80vh;
+                                background: transparent;
+                            }
+
+                            .glass-card {
+                                background: rgba(26, 26, 26, 0.9) !important;
+                                border: 1px solid rgba(255, 193, 7, 0.2) !important;
+                                border-radius: 30px !important;
+                                backdrop-filter: blur(10px);
+                            }
+
+                            .icon-box {
+                                width: 70px;
+                                height: 70px;
+                                background: rgba(255, 193, 7, 0.1);
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+
+                            /* --- Input Stilize --- */
+                            .form-control:focus {
+                                background-color: rgba(255, 255, 255, 0.05) !important;
+                                border-color: #ffc107 !important;
+                                box-shadow: 0 0 15px rgba(255, 193, 7, 0.2) !important;
+                                color: white !important;
+                            }
+
+                            .input-group-text {
+                                border-right: none;
+                            }
+
+                            .form-control::placeholder {
+                                color: rgba(255, 255, 255, 0.3);
+                            }
+
+                            /* --- Checkbox Stilize --- */
+                            .custom-check .form-check-input:checked {
+                                background-color: #ffc107 !important;
+                                border-color: #ffc107 !important;
+                            }
+
+                            /* --- Link ve Buton Animasyonları --- */
+                            .hover-link:hover {
+                                color: #fff !important;
+                                text-decoration: underline !important;
+                            }
+
+                            .hover-up {
+                                transition: all 0.3s ease;
+                            }
+
+                            .hover-up:hover {
+                                transform: translateY(-3px);
+                                background-color: #fff !important;
+                                border-color: #fff !important;
+                                color: #000 !important;
+                            }
+
+                            /* --- Mobil Düzenleme --- */
+                            @@media (max-width: 767px) {
+                                .glass-card {
+                                    border-radius: 20px !important;
+                                    margin: 0 10px;
+                                }
+
+                                .card-body {
+                                    padding: 2rem 1.5rem !important;
+                                }
+                            }
+                        </style>

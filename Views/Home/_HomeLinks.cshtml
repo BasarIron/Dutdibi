@@ -1,0 +1,78 @@
+<ul class="nav flex-column custom-nav-group w-100 position-relative">
+    <li class="nav-item sticky-logo-top">
+        <a asp-controller="Home" asp-action="Index" class="d-block py-4">
+            <img src="/img/Logo.png" alt="Dutdibi Logo"
+                 style="height: 80px; filter: brightness(0) invert(1); transition: transform 0.3s ease;"
+                 class="logo-hover mx-auto d-block">
+        </a>
+    </li>
+
+    <li class="nav-item border-bottom border-secondary border-opacity-25">
+        <a class="nav-link custom-link py-3 px-4 d-flex align-items-center text-white-50" asp-controller="Home"
+               asp-action="Index">
+            <i class="bi bi-house-door-fill me-3 text-warning"></i><span>Anasayfa</span>
+        </a>
+    </li>
+
+    <li class="nav-item border-bottom border-secondary border-opacity-25">
+        <a class="nav-link custom-link py-3 px-4 d-flex align-items-center text-white-50" asp-controller="Category"
+               asp-action="Index">
+            <i class="bi bi-collection-fill me-3 text-warning"></i><span>Menü</span>
+        </a>
+    </li>
+
+    <li class="nav-item border-bottom border-secondary border-opacity-25">
+        <a class="nav-link custom-link py-3 px-4 d-flex align-items-center text-white-50" asp-controller="Reservation"
+               asp-action="Create">
+            <i class="bi bi-calendar-check-fill me-3 text-warning"></i><span>Rezervasyon</span>
+        </a>
+    </li>
+
+    <li class="nav-item border-bottom border-secondary border-opacity-25">
+        <a class="nav-link custom-link py-3 px-4 d-flex align-items-center text-white-50" asp-controller="About"
+               asp-action="Index">
+            <i class="bi bi-info-circle-fill me-3 text-warning"></i><span>Hakkımızda</span>
+        </a>
+    </li>
+</ul>
+
+<style>
+    /* Logo Sabitleme Ayarı */
+    .sticky-logo-top {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: #1a1a1a;
+        /* Menünün arka plan rengiyle aynı olmalı */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .custom-link {
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .custom-link:hover {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107 !important;
+        padding-left: 35px !important;
+        border-left: 3px solid #ffc107;
+    }
+
+    .logo-hover:hover {
+        transform: scale(1.1);
+    }
+
+    /* Scroll sırasında linklerin logonun altından geçmesi için */
+    .custom-nav-group {
+        overflow-y: auto;
+        max-height: 100vh;
+        scrollbar-width: none;
+        /* Firefox */
+    }
+
+    .custom-nav-group::-webkit-scrollbar {
+        display: none;
+        /* Chrome/Safari */
+    }
+</style>

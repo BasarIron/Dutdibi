@@ -1,0 +1,216 @@
+@model IEnumerable<Category>
+
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+}
+
+<div class="page-background-wrapper">
+    <div class="page-bg-overlay"></div>
+    
+    <div class="container mt-0 mt-md-0 px-3 position-relative page-content-area">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 mb-md-5 pb-3 border-bottom border-warning border-opacity-25 header-space">
+            <div class="mb-3 mb-md-0 text-center text-md-start">
+                <h2 class="fw-bold text-white mb-1 section-title">
+                    <i class="bi bi-collection-fill text-warning me-2"></i>Kategorilerimiz
+                </h2>
+                <p class="text-white-50 mb-0 small">Menü kategorilerimizi buradan inceleyebilirsiniz.</p>
+            </div>
+        </div>
+
+        <div class="row g-3 g-md-4 justify-content-center">
+            @foreach (var item in Model)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card h-100 admin-category-card">
+                        <div class="card-body d-flex flex-column align-items-center py-4 py-md-5 px-2 px-md-3">
+
+                            <div class="category-image-wrapper mb-3 mb-md-4">
+                                @if (!string.IsNullOrEmpty(item.Image))
+                                {
+                                    <img src="/img/@item.Image" class="main-category-img" alt="@item.Name" />
+                                }
+                                else
+                                {
+                                    <div class="empty-category-img border border-secondary">
+                                        <i class="bi bi-tag-fill fs-2 text-warning opacity-75"></i>
+                                    </div>
+                                }
+                                <div class="category-ring"></div>
+                            </div>
+
+                            <h6 class="fw-bold text-white mb-2 text-uppercase tracking-wide text-center category-name">@item.Name</h6>
+                            
+                            <p class="text-white-50 small px-1 text-center mb-3 mb-md-4 flex-grow-1 d-none d-md-block category-desc">
+                                @(item.Description?.Length > 65 ? item.Description.Substring(0, 62) + "..." : item.Description)
+                            </p>
+
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Category" asp-action="Details" asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-warning rounded-pill px-3 px-md-4 fw-bold category-btn">
+                                    <i class="bi bi-eye d-inline d-md-none"></i>
+                                    <span class="d-none d-md-inline">Ürünleri Gör</span>
+                                    <span class="d-inline d-md-none" style="font-size: 0.7rem;">İNCELE</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* --- YENİ: Sayfa Arka Plan Ayarları --- */
+    .page-background-wrapper {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        /* Arka plan resmini buraya ekle (Örn: Restoran içi veya ahşap doku) */
+        background-image: url("/img/Restaurant.jpg");
+        background-attachment: fixed; /* Desktop'ta sabit kalır */
+        background-position: center;
+        background-size: cover;
+        overflow: hidden;
+    }
+
+    /* Arka plan Karartma ve Bulanıklaştırma Katmanı */
+    .page-bg-overlay {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.7); /* %70 karartma */
+        backdrop-filter: blur(8px); /* Bulanıklaştırma efekti */
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 1;
+    }
+
+    /* İçerik alanını overlay'in üzerine çıkarma */
+    .page-content-area {
+        z-index: 2;
+    }
+
+    /* Başlık ve içerik arası boşluk */
+    .header-space {
+        padding-top: 2rem;
+    }
+
+    /* Mobilde Parallax ve Bulanıklık Optimizasyonu */
+    @@media (max-width: 768px) {
+        .page-background-wrapper {
+            background-attachment: scroll; /* Mobilde takılma yapmaması için */
+        }
+        .page-bg-overlay {
+            backdrop-filter: blur(4px); /* Mobilde daha az bulanıklık */
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .header-space { padding-top: 1rem; }
+    }
+
+    /* --- Genel Font ve Boyut Ayarları (GÜNCELLENDİ: Yazılar Beyaz/Sarı) --- */
+    .section-title { font-size: 1.5rem; color: #fff !important; }
+    .category-name { font-size: 0.85rem; }
+
+    @@media (min-width: 768px) {
+        .section-title { font-size: 2rem; }
+        .category-name { font-size: 1rem; }
+    }
+
+    /* --- Kart Tasarımı (Stabilize Edildi) --- */
+    .admin-category-card {
+        border-radius: 20px;
+        background: rgba(26, 26, 26, 0.9) !important; /* Hafif şeffaf mat koyu */
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        backdrop-filter: blur(5px); /* Kartın içinde de hafif bulanıklık */
+    }
+
+    @@media (min-width: 768px) {
+        .admin-category-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffc107 !important;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5) !important;
+            background: rgba(0, 0, 0, 0.95) !important;
+        }
+    }
+
+    /* --- Görsel Alanı Tasarımı --- */
+    .category-image-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 80px;
+        height: 80px;
+    }
+
+    @@media (min-width: 768px) {
+        .category-image-wrapper {
+            width: 130px;
+            height: 130px;
+        }
+    }
+
+    .main-category-img,
+    .empty-category-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 2;
+        transition: all 0.4s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+    }
+
+    /* --- Hareketli Halka --- */
+    .category-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90px;
+        height: 90px;
+        border: 2px dashed #ffc107;
+        border-radius: 50%;
+        opacity: 0;
+        transition: all 0.5s ease;
+        z-index: 1;
+    }
+
+    @@media (min-width: 768px) {
+        .category-ring { width: 145px; height: 145px; }
+        .admin-category-card:hover .category-ring {
+            opacity: 0.4;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+        .admin-category-card:hover .main-category-img {
+            border-color: #ffc107;
+            transform: scale(1.05);
+        }
+    }
+
+    /* --- Buton Tasarımı --- */
+    .category-btn {
+        transition: all 0.3s ease;
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+        color: #000 !important;
+        border: none;
+    }
+
+    @@media (min-width: 768px) {
+        .category-btn { font-size: 0.75rem; }
+        .category-btn:hover {
+            background-color: #ffffff !important;
+            transform: scale(1.05);
+        }
+    }
+
+    .tracking-wide { letter-spacing: 1px; }
+    /* Alt çizgi rengini sarımsı yapalım */
+    .border-secondary { border-color: rgba(255, 193, 7, 0.15) !important; }
+</style>

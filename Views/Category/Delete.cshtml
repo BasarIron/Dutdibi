@@ -1,0 +1,43 @@
+@model Category
+
+@{
+    Layout = "_AdminLayout";
+}
+<div class="container mt-5">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Kategoriyi Silmeyi Onayla</h4>
+        </div>
+        <div class="card-body">
+            <h5 class="text-secondary mb-4">Bu kaydı silmek istediğinizden emin misiniz?</h5>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="/img/@Model.Image" class="img-fluid rounded shadow" alt="@Model.Name" />
+                </div>
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-3">Başlık:</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+
+                        <dt class="col-sm-3">Açıklama:</dt>
+                        <dd class="col-sm-9">@Model.Description</dd>
+
+                        <dt class="col-sm-3">Durum:</dt>
+                        <dd class="col-sm-9">
+                            @(Model.IsActive ? "Yayında" : "Pasif")
+                        </dd>
+                    </dl>
+
+                    <form asp-action="DeleteConfirmed">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-danger px-4">Evet, Sil</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<nav class="navbar navbar-dark bg-dark border-bottom border-secondary sticky-top shadow-lg py-2 py-md-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center m-0" asp-controller="Home" asp-action="Index">
+            <img src="~/img/Logo.png" alt="Dutdibi Logo" class="nav-logo" style="filter: brightness(0) invert(1);">
+            </a>
+
+            <div class="always-open-nav">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <ul class="nav align-items-center flex-nowrap">
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Home" asp-action="Index">Anasayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Category" asp-action="Index">Menü</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Reservation" asp-action="Create">Rezervasyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="About" asp-action="Index">Hakkımızda</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link custom-nav-link" asp-controller="Admin" asp-action="Index">Admin</a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Account" asp-action="LogOut">Çıkış</a>
+                        </li>
+                    </ul>
+                }
+                else
+                {
+                    <ul class="nav align-items-center flex-nowrap">
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Home" asp-action="Index">Anasayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Category" asp-action="Index">Menü</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Reservation" asp-action="Create">Rezervasyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="About" asp-action="Index">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link custom-nav-link" asp-controller="Account" asp-action="Create">Kayıt Ol</a>
+                        </li>
+                    </ul>
+                }
+
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        /* Logo Boyutu */
+        .nav-logo {
+            height: 35px;
+            /* Mobilde logoyu biraz küçülttük ki menüye yer kalsın */
+            transition: all 0.3s ease;
+        }
+
+        /* Linklerin Genel Stili */
+        .custom-nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 0.65rem;
+            /* Mobilde 4 linkin sığması için kritik boyut */
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 5px 7px !important;
+            /* Mobilde dar boşluklar */
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            /* Yazıların alt satıra geçmesini engeller */
+        }
+
+        .custom-nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        /* Masaüstü ve Tablet İyileştirmeler (@@media) */
+        @@media (min-width: 768px) {
+            .nav-logo {
+                height: 60px;
+            }
+
+            .custom-nav-link {
+                font-size: 0.85rem;
+                padding: 10px 15px !important;
+            }
+        }
+
+        /* Ekran çok çok küçükse (iphone 5/SE gibi) biraz daha sıkıştır */
+        @@media (max-width: 380px) {
+            .custom-nav-link {
+                font-size: 0.6rem;
+                padding: 5px 4px !important;
+            }
+
+            .nav-logo {
+                height: 30px;
+            }
+        }
+
+        /* Menü elemanlarının birbirine girmemesi için konteyner ayarı */
+        .flex-nowrap {
+            display: flex;
+            flex-wrap: nowrap !important;
+        }
+    </style>

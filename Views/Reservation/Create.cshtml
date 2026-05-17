@@ -1,0 +1,177 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Masa Rezervasyonu";
+}
+
+<div class="reservation-page-wrapper">
+    <div class="reservation-bg-overlay"></div>
+
+    <div class="container py-4 py-md-5 position-relative z-index-2">
+        <div class="row justify-content-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card reservation-card border-0 shadow-lg overflow-hidden">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="bi bi-calendar-check text-warning fs-1"></i>
+                            </div>
+                            <h2 class="fw-bold text-white mb-1">MASA REZERVASYONU</h2>
+                            <p class="text-white-50 small">Dutdibi'nde yeriniz hazır olsun.</p>
+                        </div>
+
+                        <form asp-controller="Reservation" asp-action="Create" method="post">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-white-50">AD SOYAD</label>
+                                    <input asp-for="Name" class="form-control custom-input" placeholder="Ahmet Yılmaz">
+                                        <span asp-validation-for="Name" class="text-danger small"></span>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <label class="form-label small fw-bold text-white-50">TELEFON</label>
+                                        <input asp-for="PhoneNumber" class="form-control custom-input"
+                                               placeholder="05XX XXX XX XX">
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold text-white-50">KİŞİ SAYISI</label>
+                                            <input asp-for="GuessCount" type="number" class="form-control custom-input"
+                                                   value="2">
+                                            </div>
+
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold text-white-50">TARİH VE SAAT</label>
+                                                <input asp-for="ReservationDate" type="datetime-local"
+                                                       class="form-control custom-input">
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <label class="form-label small fw-bold text-white-50">E-POSTA ADRESİ</label>
+                                                    <input asp-for="Email" type="email" class="form-control custom-input"
+                                                           placeholder="ornek@mail.com">
+                                                        <span asp-validation-for="Email" class="text-danger small"></span>
+                                                    </div>
+
+                                                    <div class="col-12">
+                                                        <label class="form-label small fw-bold text-white-50">ÖZEL NOT (OPSİYONEL)</label>
+                                                        <textarea asp-for="Note" class="form-control custom-input" rows="2"
+                                                                  placeholder="Cam kenarı rica ederiz..."></textarea>
+                                                    </div>
+
+                                                    <div class="col-12 mt-4">
+                                                        <button type="submit"
+                                                                class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-sm hover-up">
+                                                            REZERVASYON OLUŞTUR
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        /* --- Arka Plan Ayarları --- */
+                        .reservation-page-wrapper {
+                            position: relative;
+                            min-height: 100vh;
+                            width: 100%;
+                            background-image: url("/img/Restaurant.jpg");
+                            background-attachment: fixed;
+                            background-position: center;
+                            background-size: cover;
+                            margin: 0 !important;
+                            padding: 0 !important;
+                        }
+
+                        .reservation-bg-overlay {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(0, 0, 0, 0.7);
+                            backdrop-filter: blur(8px);
+                            -webkit-backdrop-filter: blur(8px);
+                            z-index: 1;
+                        }
+
+                        .z-index-2 {
+                            z-index: 2;
+                        }
+
+                        /* --- Kart Tasarımı (Glassmorphism) --- */
+                        .reservation-card {
+                            background: rgba(26, 26, 26, 0.85) !important;
+                            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                            border-radius: 30px !important;
+                            backdrop-filter: blur(10px);
+                        }
+
+                        .icon-circle {
+                            width: 80px;
+                            height: 80px;
+                            background: rgba(255, 193, 7, 0.1);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+
+                        /* --- Input Tasarımı --- */
+                        .custom-input {
+                            background-color: rgba(255, 255, 255, 0.05) !important;
+                            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+                            color: white !important;
+                            border-radius: 12px !important;
+                            padding: 10px 15px;
+                            transition: all 0.3s ease;
+                        }
+
+                        .custom-input:focus {
+                            border-color: #ffc107 !important;
+                            background-color: rgba(255, 255, 255, 0.1) !important;
+                            box-shadow: 0 0 15px rgba(255, 193, 7, 0.2) !important;
+                        }
+
+                        .custom-input::placeholder {
+                            color: rgba(255, 255, 255, 0.3);
+                        }
+
+                        /* --- Mobil Optimizasyon --- */
+                        @@media (max-width: 767px) {
+                            .reservation-page-wrapper {
+                                background-attachment: scroll;
+                            }
+
+                            .reservation-card {
+                                border-radius: 20px !important;
+                                margin: 0 5px;
+                            }
+
+                            .card-body {
+                                padding: 1.5rem !important;
+                            }
+
+                            h2 {
+                                font-size: 1.5rem;
+                            }
+
+                            .custom-input {
+                                font-size: 0.9rem;
+                            }
+                        }
+
+                        .hover-up {
+                            transition: transform 0.3s ease;
+                        }
+
+                        .hover-up:hover {
+                            transform: translateY(-3px);
+                            background-color: #fff !important;
+                            color: #000 !important;
+                        }
+                    </style>

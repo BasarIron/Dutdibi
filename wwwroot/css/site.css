@@ -1,0 +1,161 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Grup Başlığı Stili */
+.nav-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 10px 15px 5px;
+    list-style: none;
+}
+
+
+/* Ana grubun genişliğini sınırlayalım ki çok yayılmasın */
+.custom-nav-group {
+    min-width: 250px;
+}
+
+/* Linklerin genel stili */
+.custom-link {
+    color: #fff !important;
+    font-weight: 500;
+    padding: 12px 20px !important;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Ortalama için önemli */
+    width: 100%;
+}
+
+/* Hover efekti */
+.custom-link:hover {
+    background-color: #f8f9fa;
+    color: #2d5a27 !important; /* Dutdibi Yeşili */
+    transform: translateY(-2px);
+}
+
+/* İkonların rengi */
+.custom-link i {
+    color: black;
+    font-size: 1.1rem;
+}
+
+/* Aktif Sayfa Belirteci */
+.custom-link.active {
+    background-color: #2d5a27;
+    color: white !important;
+}
+.custom-link.active i {
+    color: white;
+}
+/* Slider başlıklarının altına hafif bir karartma ekler */
+.custom-caption {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    padding: 20px;
+    bottom: 20%;
+}
+
+#dutdibiCarousel .carousel-item img {
+    /* Resimlerin üzerine çok hafif bir karanlık katman atar (yazıların okunması için) */
+    filter: brightness(0.85);
+}
+.table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #555;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #fcfdfc !important; /* Çok hafif bir yeşil tonu */
+}
+
+.btn-group .btn {
+    padding: 6px 12px;
+}
+/* Navbar Link Efektleri */
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ffc107; /* Altın/Sarı tonu */
+    transform: translateY(-2px);
+}
+
+/* Aktif linkin altına ince bir çizgi */
+.navbar-dark .navbar-nav .nav-link.active::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 2px;
+    background: #ffc107;
+    margin: auto;
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+}
+
+/* Logo Filtresi (Eğer logon siyahsa beyaza çevirir) */
+.navbar-brand img {
+    transition: transform 0.5s ease;
+}
+
+.navbar-brand:hover img {
+    transform: rotate(5deg) scale(1.1);
+}
+
+/* Sayfanın tüm boşluklarını sıfırla ve tam boyuta zorla */
+html, body {
+    height: 100% !important;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mevcut projeden gelen eski footer ayarları varsa ezmek için */
+footer {
+    margin-top: auto !important;
+}

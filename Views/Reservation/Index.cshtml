@@ -1,0 +1,124 @@
+@model IEnumerable<Reservation>
+
+@{
+    ViewData["Title"] = "Rezervasyon Yönetimi";
+}
+
+<div class="container mt-5">
+    <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 pb-3 border-bottom border-secondary">
+        <div class="mb-3 mb-md-0">
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="bi bi-calendar2-check text-warning me-2"></i>Rezervasyon Talepleri
+            </h2>
+            <p class="text-muted mb-0 small">Gelen tüm masa taleplerini buradan inceleyebilir ve yönetebilirsiniz.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-dark rounded-pill px-3 py-2 border border-secondary">Toplam: @Model.Count()</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-calendar-x text-muted display-1 opacity-25"></i>
+                <p class="text-muted mt-3">Henüz bekleyen rezervasyon bulunmuyor.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model.OrderByDescending(x => x.ReservationDate))
+            {
+                <div class="col-xl-4 col-lg-6">
+                    <div class="card h-100 border-0 shadow-lg res-card-dark">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="fw-bold text-white mb-0">@item.Name</h5>
+                                    <small class="text-white-50">
+                                        <i class="bi bi-telephone text-warning me-1"></i>@item.PhoneNumber
+                                    </small>
+                                </div>
+                                <span class="badge status-badge-pending">
+                                    <i class="bi bi-clock-history me-1"></i>Beklemede
+                                </span>
+                            </div>
+
+                            <div class="detail-box rounded-3 p-3 mb-3">
+                                <div class="row text-center g-2">
+                                    <div class="col-6 border-end border-secondary border-opacity-50">
+                                        <div class="text-warning small text-uppercase ls-1 fw-bold">Tarih / Saat</div>
+                                        <div class="text-white small">@item.ReservationDate.ToString("dd.MM.yyyy HH:mm")</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-warning small text-uppercase ls-1 fw-bold">Kişi Sayısı</div>
+                                        <div class="text-white">@item.GuessCount Kişi</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="text-white-50 small fw-bold text-uppercase mb-1 d-block">Müşteri Notu:</label>
+                                <div class="note-box p-2 rounded small italic">
+                                    @(string.IsNullOrEmpty(item.Note) ? "Not bırakılmadı." : item.Note)
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-auto pt-3 border-top border-secondary border-opacity-50">
+                                <button class="btn btn-warning btn-sm rounded-pill flex-grow-1 py-2 fw-bold text-dark">
+                                    <i class="bi bi-check-lg me-1"></i>Onayla
+                                </button>
+
+                                <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-outline-light btn-sm rounded-pill flex-grow-1 py-2 opacity-75">
+                                    <i class="bi bi-trash3 me-1"></i>Reddet
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    .res-card-dark {
+        background: #1a1a1a;
+        border-radius: 25px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .res-card-dark:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+        border-color: rgba(255, 193, 7, 0.3) !important;
+    }
+
+    .detail-box {
+        background: #262626;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .note-box {
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.7);
+        border-left: 3px solid #ffc107;
+        font-style: italic;
+    }
+
+    .status-badge-pending {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+        border: 1px solid rgba(255, 193, 7, 0.2);
+        border-radius: 50px;
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+
+    .ls-1 {
+        letter-spacing: 1px;
+    }
+</style>

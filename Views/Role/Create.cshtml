@@ -1,0 +1,112 @@
+@model RoleCreateModel
+
+<section class="register-section py-5">
+    <div class="container my-md-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card glass-card border-0 shadow-lg overflow-hidden">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <div class="icon-box mb-3 mx-auto">
+                                <i class="bi bi-person-plus-fill text-warning fs-1"></i>
+                            </div>
+                            <h2 class="fw-bold text-white mb-1">ROLE OLUŞTUR</h2>
+                        </div>
+
+                        <form method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label asp-for="RoleAdi" class="form-label small fw-bold text-white-50">Role
+                                    </label>
+                                    <div class="input-group">
+                                        <span
+                                            class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                            <i class="bi bi-person"></i>
+                                        </span>
+                                        <input asp-for="RoleAdi"
+                                               class="form-control bg-transparent text-white border-secondary border-start-0"
+                                               placeholder="Role adi">
+                                        </div>
+                                        <span asp-validation-for="RoleAdi" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button type="submit"
+                                                class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-sm hover-up">
+                                            Rolü Kaydet
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            /* --- Arka Plan ve Tema --- */
+            .register-section {
+                min-height: 80vh;
+                background: transparent;
+            }
+
+            .glass-card {
+                background: rgba(26, 26, 26, 0.9) !important;
+                border: 1px solid rgba(255, 193, 7, 0.2) !important;
+                border-radius: 30px !important;
+                backdrop-filter: blur(10px);
+            }
+
+            .icon-box {
+                width: 70px;
+                height: 70px;
+                background: rgba(255, 193, 7, 0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* --- Input Stilize --- */
+            .form-control:focus {
+                background-color: rgba(255, 255, 255, 0.05) !important;
+                border-color: #ffc107 !important;
+                box-shadow: 0 0 15px rgba(255, 193, 7, 0.2) !important;
+                color: white !important;
+            }
+
+            .input-group-text {
+                border-right: none;
+            }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.3);
+            }
+
+            /* --- Animasyonlar --- */
+            .hover-up {
+                transition: all 0.3s ease;
+            }
+
+            .hover-up:hover {
+                transform: translateY(-3px);
+                background-color: #fff !important;
+                border-color: #fff !important;
+                color: #000 !important;
+            }
+
+            /* --- Mobil Düzenleme --- */
+            @@media (max-width: 767px) {
+                .glass-card {
+                    border-radius: 20px !important;
+                    margin: 0 10px;
+                }
+
+                .card-body {
+                    padding: 2rem 1.5rem !important;
+                }
+            }
+        </style>

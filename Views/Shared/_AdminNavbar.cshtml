@@ -1,0 +1,74 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top shadow-lg py-2">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Admin" asp-action="Index">
+            <img src="~/img/Logo.png" alt="Dutdibi Logo" style="height: 50px; filter: brightness(0) invert(1);">
+                <span class="ms-2 fw-bold text-uppercase tracking-wider" style="letter-spacing: 1px;">Admin <span
+                    class="text-warning">Panel</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAdmin"
+                        aria-controls="navbarNavAdmin" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNavAdmin">
+                    <ul class="navbar-nav ms-auto align-items-center">
+
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active text-white" : "")"
+                                   asp-controller="Admin" asp-action="Index">
+                                <i class="fa-solid fa-chart-line me-1"></i> Panel
+                            </a>
+                        </li>
+
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Category" ? "active text-white" : "")"
+                                   asp-controller="Category" asp-action="AdminIndex">
+                                <i class="fa-solid fa-layer-group me-1"></i> Kategoriler
+                            </a>
+                        </li>
+
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Product" ? "active text-white" : "")"
+                                   asp-controller="Product" asp-action="AdminIndex">
+                                <i class="fa-solid fa-utensils me-1"></i> Ürünler
+                            </a>
+                        </li>
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Slider" ? "active text-white" : "")"
+                                   asp-controller="Slider" asp-action="Index">
+                                <i class="bi bi-images"></i> Sliderlar
+                            </a>
+                        </li>
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Role" ? "active text-white" : "")"
+                                   asp-controller="Role" asp-action="Index">
+                                <i class="bi bi-images"></i> Roller
+                            </a>
+                        </li>
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "User" ? "active text-white" : "")"
+                                   asp-controller="User" asp-action="Index">
+                                <i class="bi bi-images"></i> Kullanıcılar
+                            </a>
+                        </li>
+
+                        <li class="nav-item px-1">
+                            <a class="nav-link px-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reservation" ? "active text-white" : "")"
+                                   asp-controller="Reservation" asp-action="AdminIndex">
+                                <i class="fa-solid fa-calendar-check me-1"></i> Rezervasyonlar
+                            </a>
+                        </li>
+
+                        <div class="vr mx-3 bg-secondary d-none d-lg-block" style="height: 20px; align-self: center;"></div>
+
+                        <li class="nav-item px-2">
+                            <a class="nav-link text-warning fw-bold border border-warning rounded-pill px-3 py-1 mt-2 mt-lg-0 hover-bg-warning"
+                                   asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-external-link-alt me-1"></i> Siteye Git
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>

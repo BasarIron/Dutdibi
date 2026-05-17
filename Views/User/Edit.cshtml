@@ -1,0 +1,224 @@
+@using Microsoft.AspNetCore.Http.Features
+@model UserEditModel
+@{
+    Layout = "_AdminLayout";
+}
+
+<section class="register-section py-5">
+    <div class="container my-md-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card glass-card border-0 shadow-lg overflow-hidden">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <div class="icon-box mb-3 mx-auto">
+                                <i class="bi bi-person-gear text-warning fs-1"></i>
+                            </div>
+                            <h2 class="fw-bold text-white mb-1">KULLANICI GÜNCELLE</h2>
+                            <p class="text-light opacity-75 small">Hesap bilgilerini ve yetkileri düzenleyin.</p>
+                        </div>
+
+                        <form method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label asp-for="AdSoyad" class="form-label small fw-bold text-white">AD
+                                        SOYAD</label>
+                                        <div class="input-group">
+                                            <span
+                                                class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+                                            <input asp-for="AdSoyad"
+                                                   class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                   placeholder="Ad Soyad">
+                                            </div>
+                                            <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label asp-for="Email" class="form-label small fw-bold text-white">E-POSTA</label>
+                                            <div class="input-group">
+                                                <span
+                                                    class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                    <i class="bi bi-envelope"></i>
+                                                </span>
+                                                <input asp-for="Email"
+                                                       class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                       placeholder="Email">
+                                                </div>
+                                                <span asp-validation-for="Email" class="text-danger small"></span>
+                                            </div>
+
+                                            <div class="col-12 mt-3">
+                                                <label class="form-label small fw-bold text-white mb-2 text-uppercase">Kullanıcı
+                                                    Yetkileri (Roller)</label>
+                                                    <div
+                                                        class="role-selection-box p-3 rounded-3 border border-secondary border-opacity-50">
+                                                        @if (ViewBag.Roles != null)
+                                                        {
+                                                            foreach (var role in ViewBag.Roles)
+                                                            {
+                                                                <div class="form-check custom-check mb-2">
+                                                                    <input type="checkbox" class="form-check-input" name="SelectedRoles"
+                                                                           value="@role" id="@role" @(Model.SelectedRoles!.Any(i=>i==role)? "checked":"")>
+                                                                    <label for="@role"
+                                                                           class="form-check-label text-white fw-medium">@role</label>
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </div>
+                                                    <div class="form-text extra-small text-light opacity-50 mt-1">En az bir rol
+                                                        seçilmesi önerilir.</div>
+                                                    </div>
+
+                                                    <div class="col-12">
+                                                        <label asp-for="Password" class="form-label small fw-bold text-white">YENİ ŞİFRE
+                                                            <span class="extra-small opacity-50">(Opsiyonel)</span></label>
+                                                            <div class="input-group">
+                                                                <span
+                                                                    class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                                    <i class="bi bi-key"></i>
+                                                                </span>
+                                                                <input asp-for="Password" type="password"
+                                                                       class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                                       placeholder="Boş bırakılırsa değişmez">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-12">
+                                                                <label asp-for="ConfirmPassword"
+                                                                       class="form-label small fw-bold text-white-50">ŞİFRE TEKRAR</label>
+                                                                <div class="input-group">
+                                                                    <span
+                                                                        class="input-group-text bg-transparent border-secondary border-end-0 text-warning">
+                                                                        <i class="bi bi-shield-check"></i>
+                                                                    </span>
+                                                                    <input asp-for="ConfirmPassword" type="password"
+                                                                           class="form-control bg-transparent text-white border-secondary border-start-0"
+                                                                           placeholder="••••••••">
+                                                                    </div>
+                                                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                                                </div>
+
+
+                                                                <div class="col-12 mt-4">
+                                                                    <button type="submit"
+                                                                            class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-sm hover-up text-dark">
+                                                                        DEĞİŞİKLİKLERİ KAYDET
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <style>
+                                    /* --- Arka Plan ve Kart --- */
+                                    .register-section {
+                                        min-height: 80vh;
+                                        background: transparent;
+                                    }
+
+                                    .glass-card {
+                                        background: rgba(15, 15, 15, 0.96) !important;
+                                        /* Okunabilirlik için siyahı baskınlaştırdık */
+                                        border: 1px solid rgba(255, 193, 7, 0.35) !important;
+                                        border-radius: 30px !important;
+                                        backdrop-filter: blur(20px);
+                                    }
+
+                                    .icon-box {
+                                        width: 70px;
+                                        height: 70px;
+                                        background: rgba(255, 193, 7, 0.2);
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                    }
+
+                                    /* --- Rol Seçim Kutusu Görünürlüğü --- */
+                                    .role-selection-box {
+                                        background: rgba(255, 255, 255, 0.05);
+                                        max-height: 160px;
+                                        overflow-y: auto;
+                                    }
+
+                                    .custom-check .form-check-label {
+                                        color: #ffffff !important;
+                                        /* Rollere ait yazı rengi */
+                                        opacity: 1 !important;
+                                        cursor: pointer;
+                                        padding-left: 8px;
+                                    }
+
+                                    .custom-check .form-check-input {
+                                        background-color: rgba(255, 255, 255, 0.1);
+                                        border-color: rgba(255, 193, 7, 0.5);
+                                        cursor: pointer;
+                                    }
+
+                                    .custom-check .form-check-input:checked {
+                                        background-color: #ffc107 !important;
+                                        border-color: #ffc107 !important;
+                                    }
+
+                                    /* --- Input Alanları --- */
+                                    .form-control:focus {
+                                        background-color: rgba(255, 255, 255, 0.08) !important;
+                                        border-color: #ffc107 !important;
+                                        box-shadow: 0 0 15px rgba(255, 193, 7, 0.3) !important;
+                                        color: white !important;
+                                    }
+
+                                    .input-group-text {
+                                        border-right: none;
+                                    }
+
+                                    .form-control {
+                                        border-left: none !important;
+                                    }
+
+                                    .form-control::placeholder {
+                                        color: rgba(255, 255, 255, 0.4);
+                                    }
+
+                                    /* --- Animasyon --- */
+                                    .hover-up {
+                                        transition: all 0.3s ease;
+                                    }
+
+                                    .hover-up:hover {
+                                        transform: translateY(-3px);
+                                        background-color: #fff !important;
+                                        color: #000 !important;
+                                    }
+
+                                    .extra-small {
+                                        font-size: 0.75rem;
+                                    }
+
+                                    /* Scrollbar */
+                                    .role-selection-box::-webkit-scrollbar {
+                                        width: 5px;
+                                    }
+
+                                    .role-selection-box::-webkit-scrollbar-thumb {
+                                        background: #ffc107;
+                                        border-radius: 10px;
+                                    }
+
+                                    @@media (max-width: 767px) {
+                                        .glass-card {
+                                            border-radius: 20px !important;
+                                            margin: 0 10px;
+                                        }
+                                    }
+                                </style>

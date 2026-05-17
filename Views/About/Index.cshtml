@@ -1,0 +1,157 @@
+<section class="about-section py-4 py-md-5 my-3 my-md-5">
+    <div class="container">
+        <div class="row align-items-center mb-5 pb-lg-5">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="position-relative text-center text-lg-start">
+                    <img src="img/adatepe2.jpg" class="img-fluid rounded-5 shadow-lg about-img" alt="Dutdibi Restoran">
+                    <div
+                        class="experience-badge bg-warning text-dark p-3 text-center rounded-4 shadow position-absolute">
+                        <span class="d-block fw-bold fs-3">15+</span>
+                        <span class="small fw-bold">Yıllık Tecrübe</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5 text-center text-lg-start mt-4 mt-lg-0">
+                <h6 class="text-warning text-uppercase fw-bold ls-1">Hikayemiz</h6>
+                <h2 class="display-5 fw-bold text-dark mb-3 mb-md-4">Lezzetin Kalbinde: <span
+                    class="text-warning">Dutdibi</span></h2>
+                    <p class="lead text-muted mb-4 px-2 px-lg-0">
+                        Geleneksel tariflerin modern dokunuşlarla buluştuğu Dutdibi, misafirlerine sadece bir yemek değil,
+                        unutulmaz bir lezzet deneyimi sunuyor.
+                    </p>
+                    <p class="text-muted mb-4 px-2 px-lg-0">
+                        Şehrin gürültüsünden uzak, ismimizi aldığımız o kadim dut ağacının gölgesindeki huzur dolu
+                        atmosferimizde, her sabah yerel üreticiden gelen taze ürünlerle güne başlıyoruz.
+                    </p>
+
+                    <div class="row mt-4 g-3 justify-content-center justify-content-lg-start">
+                        <div class="col-auto col-md-5">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-patch-check text-warning fs-3 me-2"></i>
+                                <span class="fw-bold">Taze Malzeme</span>
+                            </div>
+                        </div>
+                        <div class="col-auto col-md-5">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-people text-warning fs-3 me-2"></i>
+                                <span class="fw-bold">Usta Şefler</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8 order-1">
+                    <div class="card border-0 shadow-lg rounded-4 h-100 map-card-custom bg-dark text-white">
+                        <div class="card-body p-3 p-md-4">
+                            <h4 class="fw-bold mb-3"><i class="bi bi-geo-alt text-warning me-2"></i>Neredeyiz?</h4>
+                            <p class="text-white-50 small mb-3">Lezzet durağımıza en kısa yoldan ulaşmak için aşağıdaki
+                                haritayı kullanabilirsiniz.</p>
+                                <div class="rounded-4 overflow-hidden border-warning-custom shadow-sm map-container">
+                                    <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3075.559190371919!2d26.616073440956182!3d39.5695459717067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b091d28e2c97fb%3A0x454d284505af9dcc!2sDutdibi%20Kahvesi!5e0!3m2!1sen!2str!4v1772041869105!5m2!1sen!2str"
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 order-2">
+                        <div class="card bg-dark text-white border-0 shadow-lg rounded-4 h-100 instagram-card-custom">
+                            <div class="card-body p-4 text-center d-flex flex-column justify-content-center">
+                                <i class="bi bi-instagram display-3 text-warning mb-3"></i>
+                                <h4 class="fw-bold">Bizi Takip Edin</h4>
+                                <p class="text-white-50 px-2">Günlük menülerimizden ve etkinliklerimizden haberdar olun.</p>
+                                <a href="https://www.instagram.com/dutdibikahvesi/" target="_blank"
+                                       class="btn btn-warning rounded-pill px-4 py-2 mt-3 fw-bold shadow-sm">
+                                    @@dutdibi_lezzet
+                                </a>
+                                <div class="mt-4 pt-3 border-top border-secondary border-opacity-50">
+                                    <small class="text-white-50">Hemen Rezervasyon:</small>
+                                    <div class="fw-bold text-warning fs-5">0(286) 752 65 37</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            /* --- Genel Ayarlar --- */
+            .ls-1 {
+                letter-spacing: 1px;
+            }
+
+            .about-img {
+                height: 250px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .map-container {
+                height: 300px;
+                width: 100%;
+            }
+
+            /* --- Rozet (Badge) Pozisyonu --- */
+            .experience-badge {
+                bottom: -15px;
+                right: 10px;
+                z-index: 5;
+                min-width: 110px;
+            }
+
+            /* --- Masaüstü İyileştirmeler --- */
+            @@media (min-width: 768px) {
+                .about-img {
+                    height: 350px;
+                }
+
+                .map-container {
+                    height: 350px;
+                }
+
+                .experience-badge {
+                    bottom: -20px;
+                    right: -20px;
+                    min-width: 130px;
+                }
+            }
+
+            /* --- Kart Efektleri --- */
+            .map-card-custom,
+            .instagram-card-custom {
+                border: 1px solid rgba(255, 193, 7, 0.1) !important;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+            }
+
+            .border-warning-custom {
+                border: 2px solid #ffc107 !important;
+            }
+
+            @@media (min-width: 992px) {
+
+                .map-card-custom:hover,
+                .instagram-card-custom:hover {
+                    border-color: rgba(255, 193, 7, 0.5) !important;
+                    transform: translateY(-5px);
+                }
+            }
+
+            .about-section img {
+                transition: transform 0.5s ease;
+            }
+
+            .about-section:hover .about-img {
+                transform: scale(1.02);
+            }
+
+            .btn-warning:hover {
+                background-color: #fff !important;
+                color: #000 !important;
+                transform: translateY(-3px);
+            }
+        </style>

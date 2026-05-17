@@ -1,0 +1,156 @@
+@model IEnumerable<AppUser>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<div class="container mt-5">
+    <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 pb-3 border-bottom border-secondary border-opacity-25">
+        <div class="mb-3 mb-md-0">
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="bi bi-egg-fried text-warning me-2"></i>Kullanıcı Portföyü
+            </h2>
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-warning fw-bold px-4 py-2 rounded-pill shadow-sm hover-up">
+                <i class="bi bi-plus-lg me-2"></i>YENİ KULLANICI EKLE
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm admin-table-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3">Id</th>
+                        <th class="ps-4 py-3">Ad Soyad</th>
+                        <th class="py-3">Email</th>
+                        <th class="py-3 text-end pe-4">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">@item.Id</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@item.AdSoyad</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@item.Email</div>
+                            </td>
+
+
+                            <td class="text-end pe-4">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                           class="btn btn-light btn-sm btn-action shadow-sm" title="Düzenle">
+                                        <i class="bi bi-pencil-fill text-primary"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                           class="btn btn-light btn-sm btn-action shadow-sm" title="Sil">
+                                        <i class="bi bi-trash3-fill text-danger"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                           class="btn btn-light btn-sm btn-action shadow-sm" title="Detay">
+                                        <i class="bi bi-search fs-2 text-primary"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="py-4">
+                                    <i class="bi bi-inbox fs-1 text-muted opacity-25"></i>
+                                    <h5 class="mt-3 fw-bold text-muted">Henüz Kullanıcı Eklenmemiş</h5>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tablo Konteynırı */
+    .admin-table-card {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Tablo Başlıkları */
+    thead.bg-light th {
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+        border-bottom: 2px solid #f8f9fa;
+    }
+
+    /* Görsel Alanı */
+    .table-img-wrapper {
+        width: 60px;
+        height: 45px;
+        overflow: hidden;
+    }
+
+    .table-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* İşlem Butonları */
+    .btn-action {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        background: #fff;
+        border: 1px solid #eee;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        background: #f8f9fa;
+        border-color: #ddd;
+    }
+
+    /* Küçük Detaylar */
+    .extra-small {
+        font-size: 0.75rem;
+    }
+
+    .text-truncate-1 {
+        max-width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Tablo Satır Hover */
+    .table-hover tbody tr:hover {
+        background-color: rgba(255, 193, 7, 0.02);
+    }
+
+    .badge {
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+</style>

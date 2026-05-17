@@ -1,0 +1,107 @@
+@model dutdibi.Models.AppRole
+<section class="register-section py-5">
+    <div class="container my-md-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card glass-card border-0 shadow-lg overflow-hidden border-danger-subtle">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <div class="icon-box mb-3 mx-auto border border-danger bg-danger-subtle">
+                                <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+                            </div>
+                            <h2 class="fw-bold text-white mb-1">ROLÜ SİL?</h2>
+                            <p class="text-white-50 small px-3">
+                                <strong class="text-danger">"@Model.Name"</strong> isimli rolü silmek istediğinizden
+                                emin misiniz?
+                                <br />Bu işlem bu role sahip kullanıcıların yetkilerini etkileyebilir.
+
+                            </p>
+                        </div>
+
+                        <form asp-action="DeleteConfirm" method="post">
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="row g-3">
+                                <div class="col-12 mt-4">
+                                    @if (ViewBag.Users.Count > 0)
+                                    {
+                                        @foreach (var item in ViewBag.Users)
+                                        {
+                                            <p>
+                                                @item;
+                                            </p>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-danger w-100 py-3 fw-bold rounded-pill shadow-sm hover-danger-btn mb-3">
+                                            <i class="bi bi-trash3 me-2"></i>EVET, ROLÜ SİL
+                                        </button>
+                                    }
+
+
+                                    <a asp-action="Index"
+                                           class="btn btn-outline-light w-100 py-2 fw-bold rounded-pill opacity-75">
+                                        VAZGEÇ
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* --- Arka Plan ve Tema --- */
+    .register-section {
+        min-height: 80vh;
+        background: transparent;
+    }
+
+    .glass-card {
+        background: rgba(26, 26, 26, 0.95) !important;
+        border: 1px solid rgba(220, 53, 69, 0.2) !important;
+        /* Kırmızımsı kenarlık */
+        border-radius: 30px !important;
+        backdrop-filter: blur(12px);
+    }
+
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bg-danger-subtle {
+        background-color: rgba(220, 53, 69, 0.1) !important;
+    }
+
+    /* --- Buton Animasyonları --- */
+    .hover-danger-btn {
+        transition: all 0.3s ease;
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .hover-danger-btn:hover {
+        transform: translateY(-3px);
+        background-color: #bb2d3b !important;
+        box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4) !important;
+    }
+
+    /* --- Mobil Düzenleme --- */
+    @@media (max-width: 767px) {
+        .glass-card {
+            border-radius: 20px !important;
+            margin: 0 10px;
+        }
+    }
+</style>

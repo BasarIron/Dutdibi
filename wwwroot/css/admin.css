@@ -1,0 +1,22 @@
+/* admin.css */
+.admin-panel {
+    background:#f5f6fa;
+}
+
+.navbar-dark.bg-dark {
+    background-color: #212529 !important; /* Daha derin bir siyah */
+}
+
+.nav-link {
+    color: #adb5bd !important;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important; /* Dutdibi sarısı vurgusu */
+}
+
+/* Aktif sayfa linki */
+.nav-link.active {
+    color: #fff !important;
+    border-bottom: 2px solid #ffc107;
+}
